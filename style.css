@@ -64,6 +64,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
 }
 .skip-link:focus { transform: none; }
 main:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .page { max-width: 1280px; margin: 0 auto; padding: 3rem 1.5rem; }
 
@@ -172,7 +173,7 @@ footer { color: var(--muted); font-size: .875rem; }
   .card:hover::before { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
   .card h3 > a { transition: color .15s; }
   .card:hover h3 a { color: var(--accent); }
-  .card:hover .arrow { transform: translate(3px, -3px); }
+  .card:hover .arrow, .resume:hover .arrow { transform: translate(3px, -3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
