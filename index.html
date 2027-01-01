@@ -4,14 +4,161 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grace Zhang</title>
+  <meta name="description" content="Grace Zhang is a software engineer studying computer science and statistics at Harvard.">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Set the theme before the page draws, so dark mode doesn't flash white
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header><h1>Grace Zhang</h1></header>
-  <main>
-    <section id="projects"><h2>Projects</h2></section>
-    <section id="about"><h2>About</h2></section>
-  </main>
-  <footer id="contact"></footer>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="page">
+    <header class="intro">
+      <div>
+        <h1><a href="#about">Grace Zhang</a></h1>
+        <p class="role">Software Engineer &amp; Harvard Student</p>
+        <p class="tagline">I build software for students and communities.</p>
+
+        <nav class="section-nav" aria-label="On this page">
+          <ul>
+            <li><a href="#about" aria-current="true">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#honors">Honors</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="intro-links">
+      <ul class="social" aria-label="Contact and social links">
+        <li>
+          <a href="https://github.com/gracezhang16" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/gracezhang128/" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8.5v10h3.2v-10H4.5ZM6.1 4.4a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7ZM9.8 9.5v10H13v-5.2c0-1.4.6-2.2 1.8-2.2 1.1 0 1.6.8 1.6 2.2v5.2h3.2v-5.9c0-2.8-1.5-4.3-3.7-4.3-1.4 0-2.4.7-2.9 1.6V9.5H9.8Z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:gracezhang1@college.harvard.edu" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 7 9 6.5L21 7"/></svg>
+          </a>
+        </li>
+      </ul>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+        <span class="knob">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+        </span>
+      </button>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="prose">
+          <p>Hi! I'm Grace, a student at Harvard studying computer science and statistics. I like building things people actually use, from a study site for Science Bowl competitors to a 3D dorm planner for incoming students.</p>
+          <p>Currently, I'm a software engineer and project manager at <strong>Harvard Tech for Social Good</strong>, a senior product manager at <strong>Harvard Product Lab</strong>, and a member of the tech board at <a href="https://www.thecrimson.com/">The Harvard Crimson</a>. I also run <a href="https://sciencebowlprep.com/">ScienceBowlPrep.com</a>, which has more than 3,700 monthly users across 48 states.</p>
+          <p>I care about teaching and storytelling, too. I've taught math online at LIVE, won first place in the Strogatz Prize for Math Communication, and started a series about the name stories of AAPI youth. In high school, I co-captained the varsity tennis team and played first singles.</p>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol class="cards">
+          <li class="card">
+            <p class="when">Sep&nbsp;2026&nbsp;— Present</p>
+            <div>
+              <h3>Software Engineer, Project Manager · Harvard Tech for Social Good</h3>
+              <p>Worked with a student team on a client project: a React Native app to give 13,000+ incarcerated individuals in Massachusetts no-cost access to a public library's digital collection. Led a project with All Star Code, a nonprofit serving 10,000+ students, to build safety guardrails for its AI chatbot.</p>
+              <ul class="tags" aria-label="Technologies"><li>React Native</li><li>OverDrive API</li></ul>
+            </div>
+          </li>
+          <li class="card">
+            <p class="when">Sep&nbsp;2026&nbsp;— Present</p>
+            <div>
+              <h3><a href="https://www.thecrimson.com/">Tech Board Associate · The Harvard Crimson <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <p>Building features for The Harvard Crimson's website, which gets 2M+ monthly page views.</p>
+              <ul class="tags" aria-label="Technologies"><li>Django</li><li>Svelte</li></ul>
+            </div>
+          </li>
+          <li class="card">
+            <p class="when">Sep&nbsp;2026&nbsp;— Present</p>
+            <div>
+              <h3>Senior Product Manager · Harvard Product Lab</h3>
+              <p>Led a team of 5 APMs researching how AI is changing app development for a Fortune 500 tech company.</p>
+            </div>
+          </li>
+          <li class="card">
+            <p class="when">Apr&nbsp;2025&nbsp;— Aug&nbsp;2026</p>
+            <div>
+              <h3>Instructor · LIVE</h3>
+              <p>Taught at the math education company founded by Po-Shen Loh. Raised one class's average test scores from 49% to 70% and co-led two Math Kangaroo Official Live Solve events.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ol class="cards">
+          <li class="card">
+            <p class="when">Jun&nbsp;2025&nbsp;— Present</p>
+            <div>
+              <h3><a href="https://sciencebowlprep.com/">ScienceBowlPrep.com <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <img class="shot" src="images/sciencebowlprep.jpg" width="1280" height="597" alt="Science Bowl Prep home page with cards for practice questions, a level test, a learning center, and a glossary" loading="lazy">
+              <p>A Science Bowl study website with 3,700+ monthly users across 48 states. Listed on the U.S. Department of Energy and Stanford Science Bowl resource pages.</p>
+              <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>PHP</li><li>HTML/CSS</li></ul>
+            </div>
+          </li>
+          <li class="card">
+            <p class="when">Dec&nbsp;2026</p>
+            <div>
+              <h3><a href="https://crimson3d.pythonanywhere.com/">Crimson 3D <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <img class="shot" src="images/crimson3d.jpg" width="1280" height="678" alt="Crimson 3D room editor showing a furnished dorm single in 3D, with wall measurements and a furniture list" loading="lazy">
+              <p>A full-stack web app that lets incoming students arrange furniture in a to-scale 3D model of a dorm suite. Built as my CS50 final project.</p>
+              <ul class="tags" aria-label="Technologies"><li>Three.js</li><li>Flask</li></ul>
+            </div>
+          </li>
+          <li class="card">
+            <p class="when">Aug&nbsp;2025&nbsp;— Jun&nbsp;2026</p>
+            <div>
+              <h3><a href="https://www.instagram.com/aapi.unmuted">AAPI Unmuted <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <img class="shot" src="images/aapiunmuted.jpg" width="1280" height="676" alt="Grace presenting beside a screen that reads Grace Yueyan Zhang, with the name in Chinese characters below" loading="lazy">
+              <p>An Instagram series amplifying the name stories of AAPI youth. I founded it and produced 13 episodes as a Youth Council member for the Massachusetts Asian American and Pacific Islander Commission.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="honors" aria-labelledby="honors-title">
+        <h2 id="honors-title">Honors</h2>
+        <ul class="honors">
+          <li><h3>Strogatz Prize for Math Communication</h3><p>First place, international competition run by the National Museum of Mathematics</p></li>
+          <li><h3>NCWIT Aspirations in Computing Award</h3><p>National Honorable Mention, 2026; one of four recipients from Massachusetts</p></li>
+          <li><h3>American Invitational Mathematics Exam</h3><p>Four-time qualifier, 2023–2026</p></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Design inspired by <a href="https://brittanychiang.com/">Brittany Chiang</a>.</p>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>

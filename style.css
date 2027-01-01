@@ -1,0 +1,181 @@
+/* Registering the colors lets the whole palette fade between themes */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --heading { syntax: "<color>"; inherits: true; initial-value: #16351f; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #43574a; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #5d7264; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #24713d; }
+@property --tag { syntax: "<color>"; inherits: true; initial-value: #dcf5e1; }
+@property --tag-text { syntax: "<color>"; inherits: true; initial-value: #24713d; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #a9d9b5; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #f3fbf5; }
+
+:root {
+  --bg: #ffffff;
+  --heading: #16351f;
+  --text: #43574a;
+  --muted: #5d7264;
+  --accent: #24713d;      /* links, focus */
+  --tag: #dcf5e1;         /* tag background */
+  --tag-text: #24713d;
+  --line: #a9d9b5;        /* borders and underlines */
+  --panel: #f3fbf5;       /* card hover */
+  color-scheme: light;
+  transition: --bg .45s ease, --heading .45s ease, --text .45s ease, --muted .45s ease, --accent .45s ease, --tag .45s ease, --tag-text .45s ease, --line .45s ease, --panel .45s ease;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1d2b22;
+  --heading: #e6f2e8;
+  --text: #c2d1c6;
+  --muted: #9fb3a5;
+  --accent: #9bdcac;
+  --tag: #2d4a37;
+  --tag-text: #b5e8c1;
+  --line: #426b50;
+  --panel: #25372b;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--accent); color: var(--bg); }
+
+.skip-link {
+  position: fixed; top: 1rem; left: 1rem; z-index: 10;
+  padding: .5rem 1rem; border-radius: 4px;
+  background: var(--accent); color: var(--bg); font-weight: 600;
+  transform: translateY(-5rem);
+}
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+
+.page { max-width: 1280px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+/* Intro column */
+h1 { color: var(--heading); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
+.role { margin-top: .75rem; color: var(--heading); font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+.tagline { margin-top: 1rem; max-width: 20rem; font-size: 1.125rem; font-weight: 300; }
+
+.section-nav { display: none; }
+.section-nav a {
+  display: flex; align-items: center; gap: 1rem;
+  width: max-content; padding: .75rem 0;
+  color: var(--muted); font-size: .8125rem; font-weight: 700; line-height: 1.35;
+  letter-spacing: .1em; text-transform: uppercase;
+  transition: color .15s;
+}
+.section-nav a::before {
+  content: ""; width: 2rem; height: 1px; background: currentColor;
+  transition: width .15s;
+}
+.section-nav a:hover, .section-nav a[aria-current] { color: var(--heading); }
+.section-nav a:hover::before, .section-nav a[aria-current]::before { width: 4rem; }
+
+.intro-links { display: flex; align-items: center; gap: 1.25rem; margin-top: 2rem; }
+.social { display: flex; gap: 1.25rem; }
+.social a { display: block; transition: color .15s; }
+.social a:hover { color: var(--heading); }
+.social svg { display: block; width: 1.5rem; height: 1.5rem; }
+
+.theme-toggle {
+  width: 3.25rem; height: 1.75rem; margin: 0 0 0 .25rem; padding: 2px;
+  border: 1px solid var(--muted); border-radius: 99px; background: var(--tag); cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--heading); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.knob {
+  display: grid; place-items: center; width: 1.375rem; height: 1.375rem;
+  border-radius: 50%; background: var(--heading); color: var(--bg);
+  transition: transform .45s ease;
+}
+[data-theme="dark"] .knob { transform: translateX(1.5rem); }
+.theme-toggle svg { display: block; width: .875rem; height: .875rem; }
+:root:not([data-theme]) .theme-toggle, [data-theme="light"] .moon, [data-theme="dark"] .sun { display: none; }
+
+/* Content column */
+main { padding-top: 5rem; }
+main section { margin-bottom: 5rem; scroll-margin-top: 4rem; }
+h2 { margin-bottom: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--heading); font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+h3 { color: var(--heading); font-size: 1.0625rem; font-weight: 600; line-height: 1.375; }
+
+.prose { font-size: 1.125rem; font-weight: 300; }
+.prose p + p { margin-top: 1rem; }
+.prose strong, .prose a, footer a { color: var(--heading); font-weight: 600; }
+.prose a, footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: color .15s; }
+.prose a:hover, footer a:hover { color: var(--accent); }
+
+.cards { display: grid; gap: 3rem; }
+.card { position: relative; isolation: isolate; display: grid; gap: .5rem; }
+.card div > p { margin-top: .5rem; font-size: .9375rem; line-height: 1.55; }
+.when { padding-top: .2rem; color: var(--muted); font-size: .8125rem; font-weight: 600; letter-spacing: .025em; text-transform: uppercase; }
+.card h3 a::after { content: ""; position: absolute; inset: -1rem; z-index: 1; border-radius: 6px; }
+.card h3 a:focus-visible { outline: none; }
+.card h3 a:focus-visible::after { outline: 2px solid var(--accent); }
+.arrow { display: inline-block; margin-left: .15rem; transition: transform .15s; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .5rem .375rem; margin-top: .75rem; }
+.tags li { padding: .25rem .75rem; border-radius: 99px; background: var(--tag); color: var(--tag-text); font-size: .8125rem; font-weight: 600; line-height: 1.25rem; }
+
+.shot { display: block; width: 100%; height: auto; margin-top: .75rem; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+
+.honors { display: grid; gap: 1.5rem; }
+.honors p { margin-top: .25rem; font-size: .9375rem; line-height: 1.55; }
+
+footer { color: var(--muted); font-size: .875rem; }
+
+@media (min-width: 640px) {
+  .page { padding-inline: 3rem; }
+  .card { grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .page { display: grid; grid-template-columns: 48fr 52fr; padding-block: 0; }
+  .intro {
+    position: sticky; top: 0; height: 100vh; padding: 6rem 2rem 6rem 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .section-nav { display: block; margin-top: 4rem; }
+  main { min-width: 0; padding-block: 6rem; }
+  main section { margin-bottom: 6rem; scroll-margin-top: 4rem; }
+  #about { scroll-margin-top: 6rem; }
+
+  /* The bio needs no visible heading here; keep it for screen readers */
+  #about-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Short laptop windows: keep the whole intro column visible */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .intro { padding-block: 3rem; }
+  .section-nav { margin-top: 2rem; }
+  main { padding-top: 3rem; }
+  main section, #about { scroll-margin-top: 3rem; }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .card::before { content: ""; position: absolute; inset: -1rem; z-index: -1; border-radius: 6px; transition: background .15s; }
+  .card:hover::before { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+  .card h3 > a { transition: color .15s; }
+  .card:hover h3 a { color: var(--accent); }
+  .card:hover .arrow { transform: translate(3px, -3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
